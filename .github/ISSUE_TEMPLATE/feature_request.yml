@@ -1,0 +1,28 @@
+name: Feature Request
+description: Propose an improvement aligned with Vault Zero's offline database scope
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: Vault Zero is intentionally offline-first and focused on simple, reliable personal databases (without cloud sync, spreadsheet formulas, or file attachments).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of the proposed capability or UX improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Use case / Motivation
+      description: What problem does this solve for database, field, record, or import/export workflows?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional notes on existing workarounds or design alternatives.

@@ -31,16 +31,38 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Rust / Cargo
+/crates/target/
+**/target/
+
 # Symbolication related
 app.*.symbols
 
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android Studio / Gradle / Kotlin build outputs
+/android/build/
+/android/app/build/
+.gradle/
+**/.gradle/
+**/.kotlin/
 /android/app/debug
 /android/app/profile
 /android/app/release
+*.apk
+*.aab
+
+# Local environment & signing material (never commit)
+local.properties
+android/local.properties
 android/key.properties
 *.jks
 *.keystore
+.env
+.env.*
+
+# Internal local workspace docs & agent session configuration (preserved locally only)
+/ANTIGRAVITY-SETUP.md
+/report.md
+/.agents/
