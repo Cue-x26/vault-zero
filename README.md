@@ -65,7 +65,7 @@ Vault Zero uses a native Android UI paired with a shared Rust data engine via Mo
 
 ## Explicitly Not Included & Current Limitations
 
-- **64-bit Android Only:** Built for `arm64-v8a` and `x86_64` (`minSdk = 21`, `targetSdk = 36`). 32-bit `armeabi-v7a` devices are intentionally excluded (see [Vault Zero Project Guidelines.md](Vault%20Zero%20Project%20Guidelines.md)).
+- **64-bit Android Only:** Built for `arm64-v8a` and `x86_64` (`minSdk = 21`, `targetSdk = 36`). 32-bit `armeabi-v7a` devices are intentionally excluded.
 - **Excel Format:** Only OpenXML `.xlsx` files are supported (legacy binary `.xls` is not supported).
 - **Backup Format:** `.vzbackup` files are unencrypted JSON text capped at `50 MiB` and replace existing vault data upon restore. Vault Zero does not implement custom encryption at rest beyond Android's OS application sandbox.
 - **Not a Spreadsheet or Cloud App:** No cloud sync, user accounts, database templates, file/media attachments, or formula evaluation are included or planned.
@@ -110,16 +110,18 @@ cd android
 
 Debug APKs are output to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-For release signing setup, see [CONTRIBUTING.md](CONTRIBUTING.md) and [android/key.properties.example](android/key.properties.example).
+### Release Signing
+
+To sign release builds locally, copy [android/key.properties.example](android/key.properties.example) to `android/key.properties` (git-ignored) and replace the placeholder values for `storeFile`, `storePassword`, `keyAlias`, and `keyPassword` (`storeFile` paths are resolved relative to `android/app/`). Never commit `android/key.properties` or any keystore file to version control.
 
 ---
 
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md) — Release and migration history
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Local environment, build variants, testing, and contribution workflow
-- [SECURITY.md](SECURITY.md) — Offline posture, backup behavior, and vulnerability reporting
-- [Vault Zero Project Guidelines.md](Vault%20Zero%20Project%20Guidelines.md) — Engineering specifications and invariants
+- [android/key.properties.example](android/key.properties.example) — Local release signing configuration template
+- [.github/workflows/ci.yml](.github/workflows/ci.yml) — GitHub Actions Rust and Android verification workflow
+- [LICENSE](LICENSE) — MIT License
 
 ---
 
